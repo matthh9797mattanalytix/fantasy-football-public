@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        ".sqlfluff": "toml",
+        ".sqlfluffignore": "plaintext",
+        "**/dbt/**/*.sql": "jinja-sql",
+        "**/dbt/**/docs/**/*.md": "jinja-md"
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.quickSuggestions": {
+        "strings": true
+    },
+    "dbt.enableNewLineagePanel": true
+}

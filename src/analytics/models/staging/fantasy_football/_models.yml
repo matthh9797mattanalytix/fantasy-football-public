@@ -1,0 +1,1003 @@
+models:
+  - name: stg_fantasy_football__element_summary_history
+    description: "(grain: element x fixture x season) element summary contains a players history of statistics per match"
+    columns:
+      - name: id
+        description: Surrogate key created with season, fixture and element
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: season
+        description: The season that the data was taken from
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: match_number
+        data_type: int64
+        quote: true
+        description: "The natural key for the fixtures from the API ordered by match"
+        data_tests:
+          - not_null
+      - name: element
+        data_type: int64
+        data_tests:
+          - not_null
+        quote: true
+      - name: kickoff_time
+        data_type: timestamp
+        quote: true
+      - name: team_goals
+        data_type: int64
+        description: "The number of goals scored by the player's team in the match"
+      - name: opponent_team_goals
+        data_type: int64
+        description: "The number of goals scored by the opposing team in the match"
+      - name: transfers_in
+        data_type: int64
+        quote: true
+      - name: transfers_out
+        data_type: int64
+        quote: true
+      - name: selected
+        data_type: int64
+        quote: true
+      - name: mng_underdog_draw
+        data_type: int64
+        quote: true
+      - name: mng_underdog_win
+        data_type: int64
+        quote: true
+      - name: mng_loss
+        data_type: int64
+        quote: true
+      - name: mng_draw
+        data_type: int64
+        quote: true
+      - name: mng_win
+        data_type: int64
+        quote: true
+      - name: expected_assists
+        data_type: float64
+        quote: true
+      - name: expected_goals
+        data_type: float64
+        quote: true
+      - name: has_started
+        data_type: boolean
+        quote: true
+      - name: ict_index
+        data_type: float64
+        quote: true
+      - name: threat
+        data_type: float64
+        quote: true
+      - name: mng_goals_scored
+        data_type: int64
+        quote: true
+      - name: creativity
+        data_type: float64
+        quote: true
+      - name: bonus
+        data_type: int64
+        quote: true
+      - name: value_in_millions
+        data_type: int64
+        quote: true
+      - name: saves
+        data_type: int64
+        quote: true
+      - name: was_home
+        data_type: boolean
+        quote: true
+      - name: yellow_cards
+        data_type: int64
+        quote: true
+      - name: red_cards
+        data_type: int64
+        quote: true
+      - name: disciplinary_points
+        data_type: int64
+        quote: true
+      - name: goals_conceded
+        data_type: int64
+        quote: true
+      - name: assists
+        data_type: int64
+        quote: true
+      - name: influence
+        data_type: float64
+        quote: true
+      - name: bps
+        data_type: int64
+        quote: true
+      - name: modified
+        data_type: boolean
+        quote: true
+      - name: round
+        data_type: int64
+        quote: true
+      - name: minutes
+        data_type: int64
+        quote: true
+      - name: penalties_saved
+        data_type: int64
+        quote: true
+      - name: expected_goal_involvements
+        data_type: float64
+        quote: true
+      - name: mng_clean_sheets
+        data_type: int64
+        quote: true
+      - name: own_goals
+        data_type: int64
+        quote: true
+      - name: points
+        data_type: int64
+        quote: true
+      - name: opponent_team
+        data_type: int64
+        quote: true
+      - name: goals_scored
+        data_type: int64
+        quote: true
+      - name: transfers_balance
+        data_type: int64
+        quote: true
+      - name: penalties_missed
+        data_type: int64
+        quote: true
+      - name: clean_sheets
+        data_type: int64
+        quote: true
+      - name: expected_goals_conceded
+        data_type: float64
+        quote: true
+      - name: is_current_season
+        data_type: boolean
+        quote: true
+      - name: fixture_id
+        description: "A foreign key for the fixtures table"
+        data_tests:
+          - relationships:
+              to: ref('stg_fantasy_football__fixtures')
+              field: id
+  - name: stg_fantasy_football__element_types
+    description: "(grain: 1 row per player type, current season only) player types"
+    columns:
+      - name: id
+        description: Surrogate key created with season, fixture and element
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: element_type_id
+        description: Natural primary key from the fantasy football API
+        data_type: int64
+        tests:
+          - not_null
+          - unique
+      - name: season
+        description: The season that the data was taken from
+        data_type: string
+        data_tests:
+          - not_null
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+      - name: singular_name
+        description: Singular name of the team
+        data_type: string
+        tests:
+          - not_null
+        quote: true
+      - name: plural_name
+        data_type: string
+        quote: true
+      - name: singular_name_short
+        data_type: string
+        quote: true
+      - name: plural_name_short
+        data_type: string
+        quote: true
+      - name: element_count
+        data_type: int64
+        quote: true
+      - name: sub_positions_locked
+        data_type: int64
+        quote: true
+      - name: squad_select
+        data_type: int64
+        quote: true
+      - name: ui_shirt_specific
+        data_type: boolean
+        quote: true
+      - name: squad_max_play
+        data_type: int64
+        quote: true
+      - name: squad_min_play
+        data_type: int64
+        quote: true
+      - name: is_current_season
+        data_type: boolean
+        quote: true
+  - name: stg_fantasy_football__elements
+    description: "(grain: 1 row per player, current season only) current information of all Premier League players including points, status, value, match stats (goals, assists, etc.), ICT index, etc"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: ['season', 'element_code']
+    columns:
+      - name: id
+        description: Surrogate key (element x season)
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: element_id
+        description: The element ID within the season
+        data_type: int64
+        quote: true
+      - name: element_code
+        description: "The unique code for a player across all seasons, used to identify players in the fantasy.premierleague API"
+        data_type: int64
+        quote: true
+        tests:
+          - not_null
+      - name: season
+        description: The name of the season in the format 'YYYY/YY'
+        data_type: string
+        quote: true
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: element_name
+        data_type: string
+        quote: true
+      - name: saves_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: direct_freekicks_order
+        data_type: int64
+        quote: true
+      - name: penalties_order
+        data_type: int64
+        quote: true
+      - name: clean_sheets_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: starts_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: goals_conceded_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: expected_goals_conceded_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: expected_goal_involvements_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: expected_assists_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: expected_goals_per_90__v_double
+        data_type: float64
+        quote: true
+      - name: birth_date
+        data_type: date
+        quote: true
+      - name: region
+        data_type: int64
+        quote: true
+      - name: corners_and_indirect_freekicks_text
+        data_type: string
+        quote: true
+      - name: goals_conceded
+        data_type: int64
+        quote: true
+      - name: clean_sheets_per_90
+        data_type: int64
+        quote: true
+      - name: goals_scored
+        data_type: int64
+        quote: true
+      - name: points_per_game_rank_type
+        data_type: int64
+        quote: true
+      - name: points_per_game
+        data_type: float64
+        quote: true
+      - name: mng_underdog_win
+        data_type: int64
+        quote: true
+      - name: form_rank
+        data_type: int64
+        quote: true
+      - name: now_cost_rank
+        data_type: int64
+        quote: true
+      - name: selected_rank_type
+        data_type: int64
+        quote: true
+      - name: goals_conceded_per_90
+        data_type: int64
+        quote: true
+      - name: expected_goals_conceded_per_90
+        data_type: int64
+        quote: true
+      - name: expected_assists_per_90
+        data_type: int64
+        quote: true
+      - name: expected_goals_per_90
+        data_type: int64
+        quote: true
+      - name: ict_index_rank_type
+        data_type: int64
+        quote: true
+      - name: ict_index_rank
+        data_type: int64
+        quote: true
+      - name: penalties_text
+        data_type: string
+        quote: true
+      - name: selected_rank
+        data_type: int64
+        quote: true
+      - name: threat_rank
+        data_type: int64
+        quote: true
+      - name: chance_of_playing_this_round
+        data_type: int64
+        quote: true
+      - name: saves
+        data_type: int64
+        quote: true
+      - name: creativity_rank
+        data_type: int64
+        quote: true
+      - name: influence_rank_type
+        data_type: int64
+        quote: true
+      - name: mng_goals_scored
+        data_type: int64
+        quote: true
+      - name: mng_clean_sheets
+        data_type: int64
+        quote: true
+      - name: mng_loss
+        data_type: int64
+        quote: true
+      - name: mng_win
+        data_type: int64
+        quote: true
+      - name: form_rank_type
+        data_type: int64
+        quote: true
+      - name: expected_goals_conceded
+        data_type: float64
+        quote: true
+      - name: expected_goal_involvements_per_90
+        data_type: int64
+        quote: true
+      - name: threat
+        data_type: float64
+        quote: true
+      - name: bps
+        data_type: int64
+        quote: true
+      - name: can_select
+        data_type: boolean
+        quote: true
+      - name: expected_goal_involvements
+        data_type: float64
+        quote: true
+      - name: special
+        data_type: boolean
+        quote: true
+      - name: bonus
+        data_type: int64
+        quote: true
+      - name: clean_sheets
+        data_type: int64
+        quote: true
+      - name: yellow_cards
+        data_type: int64
+        quote: true
+      - name: influence
+        data_type: float64
+        quote: true
+      - name: penalties_missed
+        data_type: int64
+        quote: true
+      - name: cost_change_event_fall
+        data_type: int64
+        quote: true
+      - name: penalties_saved
+        data_type: int64
+        quote: true
+      - name: expected_assists
+        data_type: float64
+        quote: true
+      - name: ep_this
+        data_type: float64
+        quote: true
+      - name: minutes
+        data_type: int64
+        quote: true
+      - name: creativity_rank_type
+        data_type: int64
+        quote: true
+      - name: opta_code
+        data_type: string
+        quote: true
+      - name: web_name
+        data_type: string
+        quote: true
+      - name: points_per_game_rank
+        data_type: int64
+        quote: true
+      - name: ep_next
+        data_type: float64
+        quote: true
+      - name: value_season
+        data_type: float64
+        quote: true
+      - name: influence_rank
+        data_type: int64
+        quote: true
+      - name: value_form
+        data_type: float64
+        quote: true
+      - name: mng_draw
+        data_type: int64
+        quote: true
+      - name: transfers_out_event
+        data_type: int64
+        quote: true
+      - name: team_code
+        data_type: int64
+        quote: true
+      - name: transfers_out
+        data_type: int64
+        quote: true
+      - name: saves_per_90
+        data_type: int64
+        quote: true
+      - name: transfers_in_event
+        data_type: int64
+        quote: true
+      - name: total_points
+        data_type: int64
+        quote: true
+      - name: red_cards
+        data_type: int64
+        quote: true
+      - name: transfers_in
+        data_type: int64
+        quote: true
+      - name: team
+        data_type: int64
+        quote: true
+      - name: news_added
+        data_type: timestamp
+        quote: true
+      - name: corners_and_indirect_freekicks_order
+        data_type: int64
+        quote: true
+      - name: status
+        data_type: string
+        quote: true
+      - name: photo
+        data_type: string
+        quote: true
+      - name: removed
+        data_type: boolean
+        quote: true
+      - name: assists
+        data_type: int64
+        quote: true
+      - name: expected_goals
+        data_type: float64
+        quote: true
+      - name: own_goals
+        data_type: int64
+        quote: true
+      - name: now_cost
+        data_type: int64
+        quote: true
+      - name: form
+        data_type: float64
+        quote: true
+      - name: news
+        data_type: string
+        quote: true
+      - name: in_dreamteam
+        data_type: boolean
+        quote: true
+      - name: threat_rank_type
+        data_type: int64
+        quote: true
+      - name: has_temporary_code
+        data_type: boolean
+        quote: true
+      - name: event_points
+        data_type: int64
+        quote: true
+      - name: starts
+        data_type: int64
+        quote: true
+      - name: element_type
+        data_type: int64
+        quote: true
+      - name: starts_per_90
+        data_type: int64
+        quote: true
+      - name: creativity
+        data_type: float64
+        quote: true
+      - name: cost_change_start_fall
+        data_type: int64
+        quote: true
+      - name: cost_change_start
+        data_type: int64
+        quote: true
+      - name: dreamteam_count
+        data_type: int64
+        quote: true
+      - name: can_transact
+        data_type: boolean
+        quote: true
+      - name: now_cost_rank_type
+        data_type: int64
+        quote: true
+      - name: mng_underdog_draw
+        data_type: int64
+        quote: true
+      - name: selected_by_percent
+        data_type: float64
+        quote: true
+      - name: cost_change_event
+        data_type: int64
+        quote: true
+      - name: chance_of_playing_next_round
+        data_type: int64
+        quote: true
+      - name: team_join_date
+        data_type: date
+        quote: true
+      - name: direct_freekicks_text
+        data_type: string
+        quote: true
+      - name: is_current_season
+        data_type: float64
+        quote: true
+  - name: stg_fantasy_football__events
+    description: "(grain: 1 row per event) all events in the current season, where an event is a gameweek where players can score points."
+    columns:
+      - name: id
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: event_id
+        data_type: int64
+        data_tests:
+          - not_null
+        quote: true
+      - name: season
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: most_vice_captained
+        data_type: int64
+        quote: true
+      - name: most_captained
+        data_type: int64
+        quote: true
+      - name: transfers_made
+        data_type: int64
+        quote: true
+      - name: top_element_info
+        data_type: record
+        quote: true
+      - name: can_manage
+        data_type: boolean
+        quote: true
+      - name: overrides
+        data_type: record
+        quote: true
+      - name: h2h_ko_matches_created
+        data_type: boolean
+        quote: true
+      - name: cup_leagues_created
+        data_type: boolean
+        quote: true
+      - name: chip_plays
+        data_type: record
+        quote: true
+      - name: is_next
+        data_type: boolean
+        quote: true
+      - name: deadline_time_game_offset
+        data_type: int64
+        quote: true
+      - name: deadline_time
+        data_type: timestamp
+        quote: true
+      - name: most_transferred_in
+        data_type: int64
+        quote: true
+      - name: highest_score
+        data_type: int64
+        quote: true
+      - name: finished
+        data_type: boolean
+        quote: true
+      - name: released
+        data_type: boolean
+        quote: true
+      - name: can_enter
+        data_type: boolean
+        quote: true
+      - name: average_entry_score
+        data_type: int64
+        quote: true
+      - name: highest_scoring_entry
+        data_type: int64
+        quote: true
+      - name: deadline_time_epoch
+        data_type: int64
+        quote: true
+      - name: top_element
+        data_type: int64
+        quote: true
+      - name: is_previous
+        data_type: boolean
+        quote: true
+      - name: is_current
+        data_type: boolean
+        quote: true
+      - name: ranked_count
+        data_type: int64
+        quote: true
+      - name: data_checked
+        data_type: boolean
+        quote: true
+      - name: most_selected
+        data_type: int64
+        quote: true
+      - name: is_current_season
+        data_type: string
+        quote: true
+  - name: stg_fantasy_football__teams
+    description: "(grain: 1 row per team, current season only) basic information of current Premier League clubs."
+    columns:
+      - name: id
+        description: A unique surrogate key generated by hashing the combination of the team ID and season name. This ensures a distinct identifier for each team-season pair.
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: team_id
+        description: A unique identifier for each team per season, corresponding to the team's ID in from the fantasy.premierleague api
+        data_type: int64
+        data_tests:
+          - not_null
+        quote: true
+      - name: season
+        description: Represents the football season in the format 'YYYY/YY', indicating the year range of the season.
+        data_type: string
+        data_tests:
+          - not_null
+        quote: true
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: strength_defence_home
+        data_type: int64
+        quote: true
+      - name: strength_defence_away
+        data_type: int64
+        quote: true
+      - name: strength_attack_away
+        data_type: int64
+        quote: true
+      - name: strength_attack_home
+        data_type: int64
+        quote: true
+      - name: win
+        data_type: int64
+        quote: true
+      - name: strength
+        data_type: int64
+        quote: true
+      - name: short_name
+        data_type: string
+        quote: true
+      - name: points
+        data_type: int64
+        quote: true
+      - name: strength_overall_away
+        data_type: int64
+        quote: true
+      - name: played
+        data_type: int64
+        quote: true
+      - name: loss
+        data_type: int64
+        quote: true
+      - name: strength_overall_home
+        data_type: int64
+        quote: true
+      - name: code
+        data_type: int64
+        quote: true
+      - name: unavailable
+        data_type: boolean
+        quote: true
+      - name: position
+        data_type: int64
+        quote: true
+      - name: draw
+        data_type: int64
+        quote: true
+      - name: pulse_id
+        data_type: int64
+        quote: true
+      - name: name
+        data_type: string
+        quote: true
+  - name: stg_fantasy_football__fixtures
+    description: "(grain: 1 row per fixture) This model contains the fixtures for each season in a one row per fixture format"
+    columns:
+      - name: id
+        description: The surrogate primary key for fixtures
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: match_number
+        data_type: int64
+        quote: true
+        description: "The natural key for the fixtures from the API ordered by match"
+      - name: season
+        description: Represents the football season in the format 'YYYY/YY', indicating the year range of the season.
+        data_type: string
+        data_tests:
+          - not_null
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: team_h
+        data_type: int64
+        description: "The home team ID, corresponding to the team's ID in from the fantasy.premierleague api"
+        quote: true
+      - name: team_a
+        data_type: int64
+        description: "The away team ID, corresponding to the team's ID in from the fantasy.premierleague api"
+        quote: true
+      - name: team_h_score
+        data_type: int64
+        description: "The number of goals scored by the home team"
+        quote: true
+      - name: team_a_score
+        data_type: int64
+        description: "The number of goals scored by the away team"
+        quote: true
+      - name: team_h_points
+        description: "The number of points gained from the home team"
+        data_type: int64
+        quote: true
+      - name: team_a_points
+        description: "The number of points gained from the away team"
+        data_type: int64
+        quote: true
+      - name: pulse_id
+        data_type: int64
+        quote: true
+      - name: minutes
+        data_type: int64
+        quote: true
+      - name: provisional_start_time
+        data_type: boolean
+        quote: true
+      - name: team_h_difficulty
+        data_type: int64
+        quote: true
+      - name: kickoff_time
+        data_type: timestamp
+        description: "The date and time when the fixture is scheduled to start"
+        quote: true
+      - name: kickoff_day
+        data_type: integer
+        description: "The day of the month that the fixture was scheduled"
+      - name: kickoff_month
+        data_type: integer
+        description: "The month of the year that the fixture was scheduled"
+      - name: kickoff_year
+        data_type: integer
+        description: "The year that the fixture was scheduled"
+      - name: season_phase
+        data_type: string
+        description: "{{ doc('season_phase') }}"
+      - name: started
+        data_type: boolean
+        quote: true
+      - name: code
+        data_type: int64
+        quote: true
+      - name: finished
+        data_type: boolean
+        quote: true
+      - name: finished_provisional
+        data_type: boolean
+        quote: true
+      - name: team_a_difficulty
+        data_type: int64
+        quote: true
+      - name: stats
+        data_type: record
+        quote: true
+      - name: event
+        data_type: int64
+        quote: true
+      - name: is_current_season
+        data_type: boolean
+        quote: true
+  - name: stg_fantasy_football__element_summary_history_past
+    description: "(grian: element code x season name) Element summary history past contains the past season aggregated statistics for each player in the game"
+    columns:
+      - name: id
+        description: Surrogate key created with season and element code
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+        quote: true
+      - name: element_code
+        description: This code is unique per player over all seasons
+        data_type: int64
+        data_tests:
+          - not_null
+        quote: true
+      - name: season_name
+        description: This indicates the name of the season
+        data_type: string
+        quote: true
+      - name: season_start_year
+        description: The start year of the season, extracted from the season name
+        data_type: int64
+        quote: true
+      - name: start_cost
+        data_type: int64
+        quote: true
+      - name: end_cost
+        data_type: int64
+        quote: true
+      - name: cost_change
+        data_type: int64
+        quote: true
+      - name: starts
+        data_type: int64
+        quote: true
+      - name: start_percentage
+        data_type: float64
+        quote: true
+      - name: total_points
+        data_type: int64
+        quote: true
+      - name: points_per_million
+        data_type: float64
+        quote: true
+      - name: points_per_minute
+        data_type: float64
+        quote: true
+      - name: total_goals
+        data_type: int64
+        quote: true
+      - name: minutes_per_goal
+        data_type: float64
+        quote: true
+      - name: total_assists
+        data_type: int64
+        quote: true
+      - name: minutes_per_assist
+        data_type: float64
+        quote: true
+      - name: mng_underdog_draw
+        data_type: int64
+        quote: true
+      - name: mng_underdog_win
+        data_type: int64
+        quote: true
+      - name: mng_loss
+        data_type: int64
+        quote: true
+      - name: mng_draw
+        data_type: int64
+        quote: true
+      - name: mng_win
+        data_type: int64
+        quote: true
+      - name: expected_goals_conceded
+        data_type: float64
+        quote: true
+      - name: expected_goal_involvements
+        data_type: float64
+        quote: true
+      - name: expected_assists
+        data_type: float64
+        quote: true
+      - name: expected_goals
+        data_type: float64
+        quote: true
+      - name: ict_index
+        data_type: float64
+        quote: true
+      - name: mng_goals_scored
+        data_type: int64
+        quote: true
+      - name: creativity
+        data_type: float64
+        quote: true
+      - name: influence
+        data_type: float64
+        quote: true
+      - name: bps
+        data_type: int64
+        quote: true
+      - name: bonus
+        data_type: int64
+        quote: true
+      - name: saves
+        data_type: int64
+        quote: true
+      - name: yellow_cards
+        data_type: int64
+        quote: true
+      - name: penalties_saved
+        data_type: int64
+        quote: true
+      - name: mng_clean_sheets
+        data_type: int64
+        quote: true
+      - name: own_goals
+        data_type: int64
+        quote: true
+      - name: red_cards
+        data_type: int64
+        quote: true
+      - name: goals_conceded
+        data_type: int64
+        quote: true
+      - name: minutes
+        data_type: int64
+        quote: true
+      - name: penalties_missed
+        data_type: int64
+        quote: true
+      - name: clean_sheets
+        data_type: int64
+        quote: true
+      - name: threat
+        data_type: float64
+        quote: true

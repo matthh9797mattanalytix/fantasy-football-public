@@ -1,0 +1,59 @@
+[project]
+name = "fantasy_football"
+requires-python = ">=3.9,<3.14"
+version = "0.1.0"
+description = "The fantasy football connector is a Python package that provides an easy way to connect to fantasy football APIs and retrieve data for analysis and visualization."
+authors = [
+    { name = "Matthew Henderson", email = "matthewh@mattanalytix.com" }
+]
+readme = "README.md"
+dependencies = [
+    "aiohttp>=3.12.15",
+    "asyncio>=4.0.0",
+    "dagster==1.11.8",
+    "dagster-cloud[serverless]>=1.11.8",
+    "dagster-dbt>=0.27.8",
+    "dagster-dlt>=0.27.8",
+    "dagster-gcp>=0.27.8",
+    "dagster-gcp-pandas>=0.27.8",
+    "dbt-bigquery>=1.10.1",
+    "dlt[bigquery,gs]>=1.12.1",
+    "flask>=3.1.2",
+    "google-cloud-bigquery>=3.36.0",
+    "google-cloud-bigquery-storage>=2.32.0",
+    "google-cloud-logging>=3.12.1",
+    "google-cloud-storage>=2.19.0",
+    "polars>=1.32.3",
+    "pydantic>=2.11.7",
+    "pydantic-settings>=2.10.1",
+]
+
+[dependency-groups]
+dev = [
+    "dagster-dg-cli",
+    "pytest>=8.4.1",
+    "ruff>=0.12.11",
+    "sqlfluff-templater-dbt>=3.4.2",
+    "streamlit>=1.49.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.dg]
+directory_type = "project"
+
+[tool.dg.project]
+root_module = "fantasy_football"
+
+# ruff
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`) codes by default.
+# Unlike Flake8, Ruff doesn't enable pycodestyle warnings (`W`) or
+# McCabe complexity (`C901`) by default.
+select = ["E", "F", "W", "B"]
+ignore = []

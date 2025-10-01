@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_fixtures_pivoted_long
+    description: "Pivot fixtures data to long format (i.e. two rows per fixture, one for each team)"
+    columns:
+      - name: id
+        data_type: string
+        tests:
+          - unique
+          - not_null
+
+  - name: int_player_performance_enriched
+    description: "Enrich player history with joined on information"
+    columns:
+      - name: id
+        data_type: string
+        tests:
+          - unique
+          - not_null
+      - name: team_performance_id
+        data_type: string
+        description: "The ID of the team performance record for the fixture"
+        tests:
+          - not_null
+
+  - name: int_player_performance_windows_added
+    description: "Add window function calculated fields to the player performance table"
+
+  - name: int_team_performance_windows_added
+    description: Add window function calculated fields to the team performance table
+
+  - name: int_player_performance_agg_season
+    description: "Aggregate player performance data by season"
+    tests:
+    - dbt_utils.unique_combination_of_columns:
+        combination_of_columns: ['season', 'element_code']
+    columns:
+      - name: season
+        data_type: string
+        description: "The season of the performance data"
+      - name: element_code
+        data_type: string
+        description: "The unique code for a player across all seasons, used to identify players in the fantasy.premierleague API"
+      - name: team_start
+        data_type: string
+        description: "The team the player started the season with"
+        tests:
+          - not_null
+      - name: team_end
+        data_type: string
+        description: "The team the player ended the season with"
+        tests:
+          - not_null
+
+  - name: int_player_season_rollup_enriched
+    description: "Enrich player season rollup with joined on information"
+    columns:
+      - name: id
+        data_type: string
+        tests:
+          - unique
+          - not_null

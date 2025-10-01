@@ -1,0 +1,76 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'fantasy_football'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'fantasy_football'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+tests:
+  +store_failures: true
+  dbt_project_evaluator:
+      +severity: "{{ env_var('DBT_PROJECT_EVALUATOR_SEVERITY', 'error') }}"
+
+vars:
+  current_season: '2025/26'
+  dev_element_ids: [
+    235, 443, 15, 788,  # GKP
+    350, 311, 573,  # DEF
+    328, 99, 182,  # MID
+    401, 447, 58, 107, 352]  # STK
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+
+  +persist_docs:
+    relation: true
+    columns: true
+  
+  dbt_project_evaluator:
+    +schema: dbt_project_evaluator
+    +tags:
+      - ci
+
+  fantasy_football:
+    staging:
+      +materialized: view
+      +schema: staging
+      fantasy_football:
+        +grant_access_to:
+          - project: raw-prod-service-661e
+            dataset: fantasy_premier_league
+          - project: raw-prod-service-661e
+            dataset: fantasy_premier_league_history
+        base:
+          +materialized: ephemeral
+
+    intermediate:
+      +materialized: ephemeral
+      +schema: intermediate
+
+    marts:
+      +materialized: table
+      +docs:
+        node_color: "#EE70A9"

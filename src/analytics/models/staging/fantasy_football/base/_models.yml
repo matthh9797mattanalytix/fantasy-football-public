@@ -1,0 +1,13 @@
+models:
+  - name: base_fantasy_football__element_summary_history
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"
+  - name: base_fantasy_football__element_types
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"
+  - name: base_fantasy_football__elements
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"
+  - name: base_fantasy_football__events
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"
+  - name: base_fantasy_football__fixtures
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"
+  - name: base_fantasy_football__teams
+    description: "The base model unions information from the current season and the historical seasons of Fantasy Premier League"

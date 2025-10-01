@@ -1,0 +1,505 @@
+version: 2
+
+sources:
+  - name: fantasy_football
+    description: "{{ doc('fantasy_football') }}"
+    database: "{{ env_var('PROJECT_ID') }}"
+    schema: "{{ env_var('DATASET_ID') }}"
+    tables:
+      - name: fixtures
+        description: "Contains information about each fixture in the Fantasy Premier League."
+        meta:
+          dagster:
+            asset_key: ['dlt_fixtures']      
+      - name: element_summary_history
+        description: "Contains historical data about each element's performance per game in the Fantasy Premier League."
+        meta:
+          dagster:
+            asset_key: ['dlt_element_summary_history']  
+        columns:
+          - name: transfers_in
+            data_type: int64
+          - name: selected
+            data_type: int64
+          - name: mng_underdog_draw
+            data_type: int64
+          - name: _dlt_id
+            data_type: string
+          - name: mng_underdog_win
+            data_type: int64
+          - name: mng_loss
+            data_type: int64
+          - name: mng_draw
+            data_type: int64
+          - name: mng_win
+            data_type: int64
+          - name: expected_assists
+            data_type: float64
+          - name: expected_goals
+            data_type: float64
+          - name: starts
+            data_type: int64
+          - name: ict_index
+            data_type: float64
+          - name: threat
+            data_type: float64
+          - name: mng_goals_scored
+            data_type: int64
+          - name: creativity
+            data_type: float64
+          - name: bonus
+            data_type: int64
+          - name: transfers_out
+            data_type: int64
+          - name: value
+            data_type: int64
+          - name: saves
+            data_type: int64
+          - name: team_h_score
+            data_type: int64
+          - name: element
+            data_type: int64
+          - name: yellow_cards
+            data_type: int64
+          - name: goals_conceded
+            data_type: int64
+          - name: red_cards
+            data_type: int64
+          - name: assists
+            data_type: int64
+          - name: influence
+            data_type: float64
+          - name: bps
+            data_type: int64
+          - name: was_home
+            data_type: boolean
+          - name: modified
+            data_type: boolean
+          - name: round
+            data_type: int64
+          - name: minutes
+            data_type: int64
+          - name: penalties_saved
+            data_type: int64
+          - name: expected_goal_involvements
+            data_type: float64
+          - name: team_a_score
+            data_type: int64
+          - name: mng_clean_sheets
+            data_type: int64
+          - name: own_goals
+            data_type: int64
+          - name: total_points
+            data_type: int64
+          - name: _dlt_load_id
+            data_type: float64
+          - name: opponent_team
+            data_type: int64
+          - name: goals_scored
+            data_type: int64
+          - name: kickoff_time
+            data_type: timestamp
+          - name: transfers_balance
+            data_type: int64
+          - name: penalties_missed
+            data_type: int64
+          - name: clean_sheets
+            data_type: int64
+          - name: expected_goals_conceded
+            data_type: float64
+          - name: fixture
+            data_type: int64
+
+      - name: element_types
+        description: "Contains information about the different player positions in the Fantasy Premier League"
+        meta:
+          dagster:
+            asset_key: ['dlt_bootstrap_static_element_types']
+        columns:
+          - name: _dlt_id
+            data_type: string
+          - name: _dlt_load_id
+            data_type: float64
+          - name: plural_name
+            data_type: string
+          - name: element_count
+            data_type: int64
+          - name: sub_positions_locked
+            data_type: int64
+          - name: squad_select
+            data_type: int64
+          - name: ui_shirt_specific
+            data_type: boolean
+          - name: squad_max_play
+            data_type: int64
+          - name: squad_min_play
+            data_type: int64
+          - name: singular_name_short
+            data_type: string
+          - name: plural_name_short
+            data_type: string
+          - name: singular_name
+            data_type: string
+          - name: id
+            data_type: int64
+
+      - name: elements
+        description: "Contains information about each player in the Fantasy Premier League for the past seasons, including their performance statistics."
+        meta:
+          dagster:
+            asset_key: ['dlt_bootstrap_static_elements']
+        columns:
+          - name: saves_per_90__v_double
+            data_type: float64
+          - name: direct_freekicks_order
+            data_type: int64
+          - name: penalties_order
+            data_type: int64
+          - name: clean_sheets_per_90__v_double
+            data_type: float64
+          - name: starts_per_90__v_double
+            data_type: float64
+          - name: goals_conceded_per_90__v_double
+            data_type: float64
+          - name: expected_goals_conceded_per_90__v_double
+            data_type: float64
+          - name: expected_goal_involvements_per_90__v_double
+            data_type: float64
+          - name: expected_assists_per_90__v_double
+            data_type: float64
+          - name: expected_goals_per_90__v_double
+            data_type: float64
+          - name: birth_date
+            data_type: date
+          - name: region
+            data_type: int64
+          - name: _dlt_id
+            data_type: string
+          - name: _dlt_load_id
+            data_type: float64
+          - name: corners_and_indirect_freekicks_text
+            data_type: string
+          - name: goals_conceded
+            data_type: int64
+          - name: clean_sheets_per_90
+            data_type: int64
+          - name: goals_scored
+            data_type: int64
+          - name: points_per_game_rank_type
+            data_type: int64
+          - name: points_per_game
+            data_type: float64
+          - name: mng_underdog_win
+            data_type: int64
+          - name: form_rank
+            data_type: int64
+          - name: now_cost_rank
+            data_type: int64
+          - name: selected_rank_type
+            data_type: int64
+          - name: goals_conceded_per_90
+            data_type: int64
+          - name: expected_goals_conceded_per_90
+            data_type: int64
+          - name: expected_assists_per_90
+            data_type: int64
+          - name: expected_goals_per_90
+            data_type: int64
+          - name: ict_index_rank_type
+            data_type: int64
+          - name: ict_index_rank
+            data_type: int64
+          - name: penalties_text
+            data_type: string
+          - name: selected_rank
+            data_type: int64
+          - name: threat_rank
+            data_type: int64
+          - name: chance_of_playing_this_round
+            data_type: int64
+          - name: saves
+            data_type: int64
+          - name: creativity_rank
+            data_type: int64
+          - name: influence_rank_type
+            data_type: int64
+          - name: id
+            data_type: int64
+          - name: mng_goals_scored
+            data_type: int64
+          - name: mng_clean_sheets
+            data_type: int64
+          - name: mng_loss
+            data_type: int64
+          - name: mng_win
+            data_type: int64
+          - name: form_rank_type
+            data_type: int64
+          - name: expected_goals_conceded
+            data_type: float64
+          - name: expected_goal_involvements_per_90
+            data_type: int64
+          - name: threat
+            data_type: float64
+          - name: bps
+            data_type: int64
+          - name: can_select
+            data_type: boolean
+          - name: expected_goal_involvements
+            data_type: float64
+          - name: special
+            data_type: boolean
+          - name: bonus
+            data_type: int64
+          - name: clean_sheets
+            data_type: int64
+          - name: yellow_cards
+            data_type: int64
+          - name: influence
+            data_type: float64
+          - name: penalties_missed
+            data_type: int64
+          - name: cost_change_event_fall
+            data_type: int64
+          - name: penalties_saved
+            data_type: int64
+          - name: expected_assists
+            data_type: float64
+          - name: ep_this
+            data_type: float64
+          - name: code
+            data_type: int64
+          - name: minutes
+            data_type: int64
+          - name: creativity_rank_type
+            data_type: int64
+          - name: second_name
+            data_type: string
+          - name: opta_code
+            data_type: string
+          - name: web_name
+            data_type: string
+          - name: points_per_game_rank
+            data_type: int64
+          - name: ep_next
+            data_type: float64
+          - name: value_season
+            data_type: float64
+          - name: influence_rank
+            data_type: int64
+          - name: value_form
+            data_type: float64
+          - name: mng_draw
+            data_type: int64
+          - name: transfers_out_event
+            data_type: int64
+          - name: team_code
+            data_type: int64
+          - name: transfers_out
+            data_type: int64
+          - name: saves_per_90
+            data_type: int64
+          - name: transfers_in_event
+            data_type: int64
+          - name: total_points
+            data_type: int64
+          - name: red_cards
+            data_type: int64
+          - name: transfers_in
+            data_type: int64
+          - name: team
+            data_type: int64
+          - name: news_added
+            data_type: timestamp
+          - name: corners_and_indirect_freekicks_order
+            data_type: int64
+          - name: status
+            data_type: string
+          - name: photo
+            data_type: string
+          - name: removed
+            data_type: boolean
+          - name: assists
+            data_type: int64
+          - name: expected_goals
+            data_type: float64
+          - name: own_goals
+            data_type: int64
+          - name: now_cost
+            data_type: int64
+          - name: form
+            data_type: float64
+          - name: news
+            data_type: string
+          - name: in_dreamteam
+            data_type: boolean
+          - name: threat_rank_type
+            data_type: int64
+          - name: first_name
+            data_type: string
+          - name: has_temporary_code
+            data_type: boolean
+          - name: event_points
+            data_type: int64
+          - name: starts
+            data_type: int64
+          - name: element_type
+            data_type: int64
+          - name: starts_per_90
+            data_type: int64
+          - name: creativity
+            data_type: float64
+          - name: cost_change_start_fall
+            data_type: int64
+          - name: cost_change_start
+            data_type: int64
+          - name: dreamteam_count
+            data_type: int64
+          - name: can_transact
+            data_type: boolean
+          - name: now_cost_rank_type
+            data_type: int64
+          - name: mng_underdog_draw
+            data_type: int64
+          - name: selected_by_percent
+            data_type: float64
+          - name: cost_change_event
+            data_type: int64
+          - name: chance_of_playing_next_round
+            data_type: int64
+          - name: team_join_date
+            data_type: date
+          - name: direct_freekicks_text
+            data_type: string
+          - name: ict_index
+            data_type: float64
+
+      - name: events
+        description: "Contains information about each event in the Fantasy Premier League, including deadlines and top players."
+        meta:
+          dagster:
+            asset_key: ['dlt_bootstrap_static_events']
+        columns:
+          - name: _dlt_load_id
+            data_type: float64
+          - name: most_vice_captained
+            data_type: int64
+          - name: most_captained
+            data_type: int64
+          - name: transfers_made
+            data_type: int64
+          - name: top_element_info
+            data_type: record
+          - name: can_manage
+            data_type: boolean
+          - name: overrides
+            data_type: record
+          - name: h2h_ko_matches_created
+            data_type: boolean
+          - name: cup_leagues_created
+            data_type: boolean
+          - name: chip_plays
+            data_type: record
+          - name: is_next
+            data_type: boolean
+          - name: deadline_time_game_offset
+            data_type: int64
+          - name: deadline_time
+            data_type: timestamp
+          - name: most_transferred_in
+            data_type: int64
+          - name: highest_score
+            data_type: int64
+          - name: finished
+            data_type: boolean
+          - name: released
+            data_type: boolean
+          - name: can_enter
+            data_type: boolean
+          - name: average_entry_score
+            data_type: int64
+          - name: highest_scoring_entry
+            data_type: int64
+          - name: id
+            data_type: int64
+          - name: deadline_time_epoch
+            data_type: int64
+          - name: top_element
+            data_type: int64
+          - name: is_previous
+            data_type: boolean
+          - name: is_current
+            data_type: boolean
+          - name: ranked_count
+            data_type: int64
+          - name: data_checked
+            data_type: boolean
+          - name: most_selected
+            data_type: int64
+          - name: _dlt_id
+            data_type: string
+          - name: name
+            data_type: string
+
+      - name: teams
+        description: "Contains information about each team in the Fantasy Premier League for the past seasons"
+        meta:
+          dagster:
+            asset_key: ['dlt_bootstrap_static_teams']
+        columns:
+          - name: _dlt_load_id
+            data_type: float64
+          - name: strength_defence_home
+            data_type: int64
+          - name: strength_defence_away
+            data_type: int64
+          - name: strength_attack_away
+            data_type: int64
+          - name: strength_attack_home
+            data_type: int64
+          - name: win
+            data_type: int64
+          - name: strength
+            data_type: int64
+          - name: short_name
+            data_type: string
+          - name: id
+            data_type: int64
+          - name: points
+            data_type: int64
+          - name: strength_overall_away
+            data_type: int64
+          - name: played
+            data_type: int64
+          - name: loss
+            data_type: int64
+          - name: strength_overall_home
+            data_type: int64
+          - name: code
+            data_type: int64
+          - name: unavailable
+            data_type: boolean
+          - name: position
+            data_type: int64
+          - name: draw
+            data_type: int64
+          - name: _dlt_id
+            data_type: string
+          - name: pulse_id
+            data_type: int64
+          - name: name
+            data_type: string
+
+      - name: _dlt_loads
+        description: "Contains metadata about the DLT loads for the Fantasy Premier League data."
+        columns:
+          - name: load_id
+            data_type: string
+          - name: schema_name
+            data_type: string
+          - name: status
+            data_type: int64
+          - name: inserted_at
+            data_type: timestamp
+          - name: schema_version_hash
+            data_type: string

@@ -1,0 +1,8 @@
+snapshots:
+  - name: teams_snapshot
+    relation: ref('stg_fantasy_football__teams')
+    config:
+      schema: snapshots
+      unique_key: id
+      strategy: timestamp
+      updated_at: updated_at

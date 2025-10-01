@@ -1,0 +1,35 @@
+fantasy_football:
+  outputs:
+    sdx:
+      # temporarily set to dbt_mhenderson by default until work out how
+      # to avoid the associated linting error
+      dataset: '{{ env_var("DBT_DEV_DATASET", "dbt_mhenderson") }}'
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      location: EU
+      method: oauth
+      priority: interactive
+      project: football-analytics-dev-001
+      threads: 4
+      type: bigquery
+    qa:
+      dataset: analytics
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      location: EU
+      method: oauth
+      priority: interactive
+      project: football-analytics-dev-001
+      threads: 4
+      type: bigquery
+    prod:
+      dataset: analytics
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      location: EU
+      method: oauth
+      priority: interactive
+      project: football-analytics-prod-05a1
+      threads: 4
+      type: bigquery
+  target: sdx

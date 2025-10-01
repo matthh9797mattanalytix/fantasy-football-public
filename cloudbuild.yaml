@@ -1,0 +1,29 @@
+steps:
+  # Step 1: Install uv and set up environment
+  - name: 'python:3.11'
+    id: 'setup-env'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        /builder/home/.local/bin/uv venv .venv
+        source .venv/bin/activate
+        /builder/home/.local/bin/uv sync
+
+  # Step 2: Run Ruff linter
+  - name: 'python:3.11'
+    id: 'lint'
+    entrypoint: '.venv/bin/ruff'
+    args: ['check', '.']
+
+  # Step 3: Run Pytest
+  - name: 'python:3.11'
+    id: 'test'
+    entrypoint: '.venv/bin/pytest'
+    args: ['tests/']
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1800s

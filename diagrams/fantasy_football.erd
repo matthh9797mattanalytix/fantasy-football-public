@@ -1,0 +1,2097 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "width": 2000,
+    "height": 2000,
+    "scrollTop": -310.6264,
+    "scrollLeft": -224,
+    "zoomLevel": 0.75,
+    "show": 431,
+    "database": 4,
+    "databaseName": "Fantasy Football",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "relationshipOptimization": false,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "ignoreSaveSettings": 0
+  },
+  "doc": {
+    "tableIds": [
+      "W4Sa79WIIBnW8y9yotWDk",
+      "7gvyffB9K0OuiC4DTZCI0",
+      "gxmDiGNlj777ngNqdRpZT",
+      "50cjaisCUkaOTaXzqM0KD",
+      "EFl9TY-a62TEnK3FKxxYB"
+    ],
+    "relationshipIds": [
+      "7MoZpeD6IuY0YR89YVUWn",
+      "yATMspiMBDyqniBgZcb0D",
+      "3qT9-tPLo80ZRtjbY-6bl",
+      "jnrdYVlOi11K4nlqQvoQN"
+    ],
+    "indexIds": [],
+    "memoIds": []
+  },
+  "collections": {
+    "tableEntities": {
+      "W4Sa79WIIBnW8y9yotWDk": {
+        "id": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "fct_player_performance",
+        "comment": "(grain: element x fixture x season) Key player fields",
+        "columnIds": [
+          "TLudmgeU4f2rO25HiLprS",
+          "clxvpR1yRs3GMgax52Ohp",
+          "AJylKwV0hI3H8kgi2M0l7",
+          "97luBJXkrkI-OGfVdiV0_",
+          "1Rxm0RAkA4V9JAEsSn8Fw",
+          "rT6YX8ZO-3YX9KYlSF7HI",
+          "9owyVlX4spKcKlmqHbWTX",
+          "dQaDG7OB8b0tKn_uHP2jR",
+          "GQQ9_dmY39R8q12mdpBQ5",
+          "KBWyj8_nXnBRWRkcO7W8c",
+          "-AEwXe-t7bI4cNQmrbwxq",
+          "YCDYdvNtQfMWJPZaJxvPH",
+          "Hz2h7x2JMO5KQ0rsVHqHa",
+          "xJVFt64kytuhzXV87j98M",
+          "NtCenl1iSa6_bhpce-83q",
+          "K8BJIYD4X1H4i_akV6qyN",
+          "qjJdGpHJpQabqRLEmTFIZ",
+          "946va9RGSjDmuYOMJd8xG",
+          "r6og1_zq9VRrV_K8oW3Dh",
+          "5DASy-Cm9CdeBd9StiULU"
+        ],
+        "seqColumnIds": [
+          "TLudmgeU4f2rO25HiLprS",
+          "clxvpR1yRs3GMgax52Ohp",
+          "AJylKwV0hI3H8kgi2M0l7",
+          "97luBJXkrkI-OGfVdiV0_",
+          "1Rxm0RAkA4V9JAEsSn8Fw",
+          "rT6YX8ZO-3YX9KYlSF7HI",
+          "9owyVlX4spKcKlmqHbWTX",
+          "dQaDG7OB8b0tKn_uHP2jR",
+          "GQQ9_dmY39R8q12mdpBQ5",
+          "KBWyj8_nXnBRWRkcO7W8c",
+          "-AEwXe-t7bI4cNQmrbwxq",
+          "YCDYdvNtQfMWJPZaJxvPH",
+          "Hz2h7x2JMO5KQ0rsVHqHa",
+          "xJVFt64kytuhzXV87j98M",
+          "NtCenl1iSa6_bhpce-83q",
+          "BHPI77bY1KG-NLDH4ckR7",
+          "ZdxZxz4I5ydihz0x1GWCL",
+          "K8BJIYD4X1H4i_akV6qyN",
+          "CNoiuUn6dCpbTocCiZ7ky",
+          "qjJdGpHJpQabqRLEmTFIZ",
+          "946va9RGSjDmuYOMJd8xG",
+          "_5MPej-c5dNzf0lcOWxuO",
+          "r6og1_zq9VRrV_K8oW3Dh",
+          "e3CbiwEjwFfWDfCU-79ox",
+          "5DASy-Cm9CdeBd9StiULU"
+        ],
+        "ui": {
+          "x": 578,
+          "y": 83,
+          "zIndex": 2,
+          "widthName": 138,
+          "widthComment": 290,
+          "color": "#F44336"
+        },
+        "meta": {
+          "updateAt": 1752308094675,
+          "createAt": 1750075527864
+        }
+      },
+      "7gvyffB9K0OuiC4DTZCI0": {
+        "id": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "fct_team_performace",
+        "comment": "(grain: team x fixture x season) Key team fields",
+        "columnIds": [
+          "W70YpZ3ZUuPPyV2X1EgNW",
+          "wlp7rCpPOIKEQgN5tFwsZ",
+          "cedK682VIOS7FWOD7RSFg",
+          "PK4xY63nePz5RqHXGlPh8",
+          "4oxXnIVDSHu0MSzLSBl_v",
+          "aq2FWoMjd-il5bOuFz6s1",
+          "bjgYnAq-kf0zdh7eVWFfQ",
+          "084AaO8p95AmkJriQn8FW",
+          "ej8jvJDQhxI8BzKvvT2V1",
+          "nHU9DxrgzriAJyw6NJTRh",
+          "iX076OEMW69fGaRRJ0ny2",
+          "bQkYfZSer59HJhSpoMqjr",
+          "I_nrHDX4EcFLCQH5j3mQM",
+          "BurHvktPmZ_Dpx0VG8Ldj",
+          "05wgbnpDoAZk1Zt5x53Bf",
+          "me784PNpLVlv6tsytfpiA",
+          "MwSlmCCq0rlRI3hCUAYPY",
+          "07KUE0XDE9ahFN-gdqbWr",
+          "rHWrNTVo7xytB_si6ePUw"
+        ],
+        "seqColumnIds": [
+          "W70YpZ3ZUuPPyV2X1EgNW",
+          "wlp7rCpPOIKEQgN5tFwsZ",
+          "cedK682VIOS7FWOD7RSFg",
+          "PK4xY63nePz5RqHXGlPh8",
+          "4oxXnIVDSHu0MSzLSBl_v",
+          "aq2FWoMjd-il5bOuFz6s1",
+          "bjgYnAq-kf0zdh7eVWFfQ",
+          "084AaO8p95AmkJriQn8FW",
+          "ej8jvJDQhxI8BzKvvT2V1",
+          "nHU9DxrgzriAJyw6NJTRh",
+          "iX076OEMW69fGaRRJ0ny2",
+          "bQkYfZSer59HJhSpoMqjr",
+          "I_nrHDX4EcFLCQH5j3mQM",
+          "BurHvktPmZ_Dpx0VG8Ldj",
+          "05wgbnpDoAZk1Zt5x53Bf",
+          "me784PNpLVlv6tsytfpiA",
+          "MwSlmCCq0rlRI3hCUAYPY",
+          "07KUE0XDE9ahFN-gdqbWr",
+          "rHWrNTVo7xytB_si6ePUw"
+        ],
+        "ui": {
+          "x": 1207.3336,
+          "y": 23.6668,
+          "zIndex": 121,
+          "widthName": 125,
+          "widthComment": 267,
+          "color": "#F44336"
+        },
+        "meta": {
+          "updateAt": 1752308101346,
+          "createAt": 1750075896813
+        }
+      },
+      "gxmDiGNlj777ngNqdRpZT": {
+        "id": "gxmDiGNlj777ngNqdRpZT",
+        "name": "**dim_managers",
+        "comment": "Type-2 SCD",
+        "columnIds": [
+          "jcRbboqr4kAp9JBohNb8X",
+          "Nxm7ec1-RvZM4WDjLGu4w",
+          "b35-leImaSoQJjvwVs068",
+          "XJgKy_eRbdfQSC9qvaUUA",
+          "KcNc2OFtrDU0JvcWHrQh6"
+        ],
+        "seqColumnIds": [
+          "jcRbboqr4kAp9JBohNb8X",
+          "Nxm7ec1-RvZM4WDjLGu4w",
+          "b35-leImaSoQJjvwVs068",
+          "XJgKy_eRbdfQSC9qvaUUA",
+          "KcNc2OFtrDU0JvcWHrQh6"
+        ],
+        "ui": {
+          "x": 100,
+          "y": 62.3333,
+          "zIndex": 144,
+          "widthName": 97,
+          "widthComment": 71,
+          "color": "#00BCD4"
+        },
+        "meta": {
+          "updateAt": 1752308083282,
+          "createAt": 1750075935870
+        }
+      },
+      "50cjaisCUkaOTaXzqM0KD": {
+        "id": "50cjaisCUkaOTaXzqM0KD",
+        "name": "dim_fixtures",
+        "comment": "(grain: season x fixture)",
+        "columnIds": [
+          "WOLpkDSgMLXAsr_VbC0Jt",
+          "kGA_9jvmndwZseL5KuPJ5",
+          "M_QMMFye4OA60FGuzbTS0",
+          "0V4c1hjJcNNCBs46OUpMc",
+          "zI0q0ak4FMDHGVLnmhoOF",
+          "ynVx_1aF6JPGmzxAENJ64",
+          "kK_qHDqS8pbSdtR5sHSL9"
+        ],
+        "seqColumnIds": [
+          "WOLpkDSgMLXAsr_VbC0Jt",
+          "kGA_9jvmndwZseL5KuPJ5",
+          "M_QMMFye4OA60FGuzbTS0",
+          "0V4c1hjJcNNCBs46OUpMc",
+          "zI0q0ak4FMDHGVLnmhoOF",
+          "ynVx_1aF6JPGmzxAENJ64",
+          "kK_qHDqS8pbSdtR5sHSL9"
+        ],
+        "ui": {
+          "x": 99.6667,
+          "y": 347.9999,
+          "zIndex": 183,
+          "widthName": 72,
+          "widthComment": 136,
+          "color": "#00BCD4"
+        },
+        "meta": {
+          "updateAt": 1752308088651,
+          "createAt": 1750231241265
+        }
+      },
+      "EFl9TY-a62TEnK3FKxxYB": {
+        "id": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "fct_player_season_summary",
+        "comment": "Aggregation of players stats over the season",
+        "columnIds": [
+          "d5SKk-0iHgOs7jkFy76VL",
+          "Asdja7sHMwaP4cMMCwu3s",
+          "jvjzAFDaCGhwHeEkCrIEV",
+          "19QOvpvMTgcu1XMaelUuR",
+          "DF5kxms4x46IFblfhs7Rx",
+          "2DlE8PVh8jV3yfsVdyGQZ",
+          "xvUHuiHdx32iAZISCZ28q",
+          "twIyhsZnwA5AxmJ1p51Ju",
+          "mQK5_hWomdG7h4X-afxt-",
+          "uG5sBaDZfD8YICSher6cM",
+          "1clh7mnpQPLSm_RRfO2mD",
+          "ZST4cpWKQUTPnYiGRkzN8",
+          "d4Wx-BO6MnVcIjTiJS7uR",
+          "4GhTS0jbUOlFNj7v9GhnL",
+          "p_ecTy8_dQWk4rPw899Gw",
+          "yCIAk-kwIA8lU8oRdDhAS",
+          "ngwv8ZwQx9RHO7kpnSkue",
+          "3Pef_aKLbdLrrx2tpU4aR",
+          "7OtsZuy8KpCWPcfusu7Ai",
+          "SMSWupNuMvCfXIPc_FDZd",
+          "Zh93889H195BKW6pVrk7y",
+          "ld6l1rxm1aG6NQJJ4yJbf",
+          "AZ6jkabKYwJtZEFVOssbc",
+          "JSg3uwzLcCh7116Kqpstm",
+          "wdFQLjdtgG8qt_7PffqRI",
+          "5jM3xFQFg1fXCxfauD8OO"
+        ],
+        "seqColumnIds": [
+          "d5SKk-0iHgOs7jkFy76VL",
+          "Asdja7sHMwaP4cMMCwu3s",
+          "jvjzAFDaCGhwHeEkCrIEV",
+          "19QOvpvMTgcu1XMaelUuR",
+          "DF5kxms4x46IFblfhs7Rx",
+          "2DlE8PVh8jV3yfsVdyGQZ",
+          "xvUHuiHdx32iAZISCZ28q",
+          "twIyhsZnwA5AxmJ1p51Ju",
+          "mQK5_hWomdG7h4X-afxt-",
+          "uG5sBaDZfD8YICSher6cM",
+          "1clh7mnpQPLSm_RRfO2mD",
+          "ZST4cpWKQUTPnYiGRkzN8",
+          "d4Wx-BO6MnVcIjTiJS7uR",
+          "4GhTS0jbUOlFNj7v9GhnL",
+          "p_ecTy8_dQWk4rPw899Gw",
+          "yCIAk-kwIA8lU8oRdDhAS",
+          "ngwv8ZwQx9RHO7kpnSkue",
+          "3Pef_aKLbdLrrx2tpU4aR",
+          "7OtsZuy8KpCWPcfusu7Ai",
+          "SMSWupNuMvCfXIPc_FDZd",
+          "Zh93889H195BKW6pVrk7y",
+          "ld6l1rxm1aG6NQJJ4yJbf",
+          "AZ6jkabKYwJtZEFVOssbc",
+          "JSg3uwzLcCh7116Kqpstm",
+          "wdFQLjdtgG8qt_7PffqRI",
+          "hgDm_eVt1uSKrkzN8zh49",
+          "5jM3xFQFg1fXCxfauD8OO"
+        ],
+        "ui": {
+          "x": 1247.4757,
+          "y": 583.1895,
+          "zIndex": 198,
+          "widthName": 164,
+          "widthComment": 254,
+          "color": ""
+        },
+        "meta": {
+          "updateAt": 1752308108027,
+          "createAt": 1750269781577
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "TLudmgeU4f2rO25HiLprS": {
+        "id": "TLudmgeU4f2rO25HiLprS",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "id",
+        "comment": "nvouwnrg",
+        "dataType": "STRING",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750247225938,
+          "createAt": 1750075546013
+        }
+      },
+      "1Rxm0RAkA4V9JAEsSn8Fw": {
+        "id": "1Rxm0RAkA4V9JAEsSn8Fw",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "element",
+        "comment": "327",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750076887288,
+          "createAt": 1750075631847
+        }
+      },
+      "97luBJXkrkI-OGfVdiV0_": {
+        "id": "97luBJXkrkI-OGfVdiV0_",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "team_fixture_number",
+        "comment": "24 - (1-38) @TODO move",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 123,
+          "widthComment": 147,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233428340,
+          "createAt": 1750075653327
+        }
+      },
+      "clxvpR1yRs3GMgax52Ohp": {
+        "id": "clxvpR1yRs3GMgax52Ohp",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "season",
+        "comment": "2024/25",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750076894916,
+          "createAt": 1750075664177
+        }
+      },
+      "9owyVlX4spKcKlmqHbWTX": {
+        "id": "9owyVlX4spKcKlmqHbWTX",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "kickoff_at",
+        "comment": "",
+        "dataType": "TIMESTAMP",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 71,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750075733905,
+          "createAt": 1750075691461
+        }
+      },
+      "rT6YX8ZO-3YX9KYlSF7HI": {
+        "id": "rT6YX8ZO-3YX9KYlSF7HI",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "name",
+        "comment": "Mo Salah",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750076883562,
+          "createAt": 1750075737642
+        }
+      },
+      "GQQ9_dmY39R8q12mdpBQ5": {
+        "id": "GQQ9_dmY39R8q12mdpBQ5",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "team",
+        "comment": "Liverpool @TODO move",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 137,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750238029735,
+          "createAt": 1750075754941
+        }
+      },
+      "KBWyj8_nXnBRWRkcO7W8c": {
+        "id": "KBWyj8_nXnBRWRkcO7W8c",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "opponent_team",
+        "comment": "Arsenal @TODO move",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 91,
+          "widthComment": 127,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750238032558,
+          "createAt": 1750075758307
+        }
+      },
+      "NtCenl1iSa6_bhpce-83q": {
+        "id": "NtCenl1iSa6_bhpce-83q",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "points",
+        "comment": "11",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233140654,
+          "createAt": 1750075773301
+        }
+      },
+      "BHPI77bY1KG-NLDH4ckR7": {
+        "id": "BHPI77bY1KG-NLDH4ckR7",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "manager_sk",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 65,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750075884952,
+          "createAt": 1750075798140
+        }
+      },
+      "ZdxZxz4I5ydihz0x1GWCL": {
+        "id": "ZdxZxz4I5ydihz0x1GWCL",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "team_performance_sk",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 117,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750075887052,
+          "createAt": 1750075811084
+        }
+      },
+      "W70YpZ3ZUuPPyV2X1EgNW": {
+        "id": "W70YpZ3ZUuPPyV2X1EgNW",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231307845,
+          "createAt": 1750075917211
+        }
+      },
+      "jcRbboqr4kAp9JBohNb8X": {
+        "id": "jcRbboqr4kAp9JBohNb8X",
+        "tableId": "gxmDiGNlj777ngNqdRpZT",
+        "name": "id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231304071,
+          "createAt": 1750075943713
+        }
+      },
+      "qjJdGpHJpQabqRLEmTFIZ": {
+        "id": "qjJdGpHJpQabqRLEmTFIZ",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "manager_id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 68,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231273708,
+          "createAt": 1750075990245
+        }
+      },
+      "946va9RGSjDmuYOMJd8xG": {
+        "id": "946va9RGSjDmuYOMJd8xG",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "team_performance_id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 127,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231269448,
+          "createAt": 1750076012751
+        }
+      },
+      "dQaDG7OB8b0tKn_uHP2jR": {
+        "id": "dQaDG7OB8b0tKn_uHP2jR",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "position",
+        "comment": "Midfielder",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750076927050,
+          "createAt": 1750076845898
+        }
+      },
+      "K8BJIYD4X1H4i_akV6qyN": {
+        "id": "K8BJIYD4X1H4i_akV6qyN",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "ppg_next_***",
+        "comment": "7.45",
+        "dataType": "FLOAT",
+        "default": "NULL",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 79,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231840928,
+          "createAt": 1750231022024
+        }
+      },
+      "CNoiuUn6dCpbTocCiZ7ky": {
+        "id": "CNoiuUn6dCpbTocCiZ7ky",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "ppg_next_6",
+        "comment": "Points per Game next 6",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 62,
+          "widthComment": 125,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231094414,
+          "createAt": 1750231073869
+        }
+      },
+      "_5MPej-c5dNzf0lcOWxuO": {
+        "id": "_5MPej-c5dNzf0lcOWxuO",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "fixture_id",
+        "comment": "",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231265024,
+          "createAt": 1750231256777
+        }
+      },
+      "kGA_9jvmndwZseL5KuPJ5": {
+        "id": "kGA_9jvmndwZseL5KuPJ5",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "season",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231390084,
+          "createAt": 1750231278737
+        }
+      },
+      "WOLpkDSgMLXAsr_VbC0Jt": {
+        "id": "WOLpkDSgMLXAsr_VbC0Jt",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231385420,
+          "createAt": 1750231293354
+        }
+      },
+      "r6og1_zq9VRrV_K8oW3Dh": {
+        "id": "r6og1_zq9VRrV_K8oW3Dh",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "fixture_id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231379017,
+          "createAt": 1750231295099
+        }
+      },
+      "PK4xY63nePz5RqHXGlPh8": {
+        "id": "PK4xY63nePz5RqHXGlPh8",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "team",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231317676,
+          "createAt": 1750231310608
+        }
+      },
+      "07KUE0XDE9ahFN-gdqbWr": {
+        "id": "07KUE0XDE9ahFN-gdqbWr",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "fixture_id",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751443055815,
+          "createAt": 1750231319322
+        }
+      },
+      "4oxXnIVDSHu0MSzLSBl_v": {
+        "id": "4oxXnIVDSHu0MSzLSBl_v",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "season",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231333973,
+          "createAt": 1750231328160
+        }
+      },
+      "M_QMMFye4OA60FGuzbTS0": {
+        "id": "M_QMMFye4OA60FGuzbTS0",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "event",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231397849,
+          "createAt": 1750231391896
+        }
+      },
+      "0V4c1hjJcNNCBs46OUpMc": {
+        "id": "0V4c1hjJcNNCBs46OUpMc",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "fixture",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231416575,
+          "createAt": 1750231399174
+        }
+      },
+      "zI0q0ak4FMDHGVLnmhoOF": {
+        "id": "zI0q0ak4FMDHGVLnmhoOF",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "stadium",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231427903,
+          "createAt": 1750231417941
+        }
+      },
+      "ynVx_1aF6JPGmzxAENJ64": {
+        "id": "ynVx_1aF6JPGmzxAENJ64",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "weather",
+        "comment": "To be added",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 72,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750231438738,
+          "createAt": 1750231429007
+        }
+      },
+      "xJVFt64kytuhzXV87j98M": {
+        "id": "xJVFt64kytuhzXV87j98M",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "ppg_last_***",
+        "comment": "8.97",
+        "dataType": "STRING",
+        "default": "NULL",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750232051425,
+          "createAt": 1750231743641
+        }
+      },
+      "AJylKwV0hI3H8kgi2M0l7": {
+        "id": "AJylKwV0hI3H8kgi2M0l7",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "event",
+        "comment": "GW Number",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 71,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233542210,
+          "createAt": 1750232110323
+        }
+      },
+      "YCDYdvNtQfMWJPZaJxvPH": {
+        "id": "YCDYdvNtQfMWJPZaJxvPH",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "starts_last_***",
+        "comment": "Not season specific",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 85,
+          "widthComment": 113,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233068444,
+          "createAt": 1750232966127
+        }
+      },
+      "aq2FWoMjd-il5bOuFz6s1": {
+        "id": "aq2FWoMjd-il5bOuFz6s1",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "fixture_number",
+        "comment": "1-38",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 88,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233047271,
+          "createAt": 1750232996230
+        }
+      },
+      "-AEwXe-t7bI4cNQmrbwxq": {
+        "id": "-AEwXe-t7bI4cNQmrbwxq",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "starts_ever",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 65,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750233088867,
+          "createAt": 1750233072064
+        }
+      },
+      "bjgYnAq-kf0zdh7eVWFfQ": {
+        "id": "bjgYnAq-kf0zdh7eVWFfQ",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750246438043,
+          "createAt": 1750246350576
+        }
+      },
+      "084AaO8p95AmkJriQn8FW": {
+        "id": "084AaO8p95AmkJriQn8FW",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "team_goals",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 67,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750246445592,
+          "createAt": 1750246359346
+        }
+      },
+      "ej8jvJDQhxI8BzKvvT2V1": {
+        "id": "ej8jvJDQhxI8BzKvvT2V1",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_goals",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 93,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750246449709,
+          "createAt": 1750246374566
+        }
+      },
+      "nHU9DxrgzriAJyw6NJTRh": {
+        "id": "nHU9DxrgzriAJyw6NJTRh",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_strength_defence_api_next_**",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 235,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446768216,
+          "createAt": 1750246384126
+        }
+      },
+      "iX076OEMW69fGaRRJ0ny2": {
+        "id": "iX076OEMW69fGaRRJ0ny2",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_strength_defence_api_last_**",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 231,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446774917,
+          "createAt": 1750246409143
+        }
+      },
+      "e3CbiwEjwFfWDfCU-79ox": {
+        "id": "e3CbiwEjwFfWDfCU-79ox",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "(grain: element x fixture x season) Key player fields",
+        "comment": "",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 268,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750246602047,
+          "createAt": 1750246602046
+        }
+      },
+      "Hz2h7x2JMO5KQ0rsVHqHa": {
+        "id": "Hz2h7x2JMO5KQ0rsVHqHa",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "points_per_mil",
+        "comment": "**To be added",
+        "dataType": "FLOAT64",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 86,
+          "widthComment": 83,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269700784,
+          "createAt": 1750269669184
+        }
+      },
+      "mQK5_hWomdG7h4X-afxt-": {
+        "id": "mQK5_hWomdG7h4X-afxt-",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "**points_bin",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 72,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1752307970494,
+          "createAt": 1750269798764
+        }
+      },
+      "Asdja7sHMwaP4cMMCwu3s": {
+        "id": "Asdja7sHMwaP4cMMCwu3s",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "season",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269815132,
+          "createAt": 1750269806765
+        }
+      },
+      "jvjzAFDaCGhwHeEkCrIEV": {
+        "id": "jvjzAFDaCGhwHeEkCrIEV",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "player_code",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 71,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895873425,
+          "createAt": 1750269816416
+        }
+      },
+      "uG5sBaDZfD8YICSher6cM": {
+        "id": "uG5sBaDZfD8YICSher6cM",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "**points_position_bin",
+        "comment": "The percentile of points scored in season",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 125,
+          "widthComment": 235,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1752307974470,
+          "createAt": 1750269827369
+        }
+      },
+      "d5SKk-0iHgOs7jkFy76VL": {
+        "id": "d5SKk-0iHgOs7jkFy76VL",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269879613,
+          "createAt": 1750269838604
+        }
+      },
+      "5DASy-Cm9CdeBd9StiULU": {
+        "id": "5DASy-Cm9CdeBd9StiULU",
+        "tableId": "W4Sa79WIIBnW8y9yotWDk",
+        "name": "player_season_id",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 100,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269868602,
+          "createAt": 1750269841177
+        }
+      },
+      "twIyhsZnwA5AxmJ1p51Ju": {
+        "id": "twIyhsZnwA5AxmJ1p51Ju",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "total_points",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 69,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269938364,
+          "createAt": 1750269927718
+        }
+      },
+      "1clh7mnpQPLSm_RRfO2mD": {
+        "id": "1clh7mnpQPLSm_RRfO2mD",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "points_per_mil",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 86,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269968008,
+          "createAt": 1750269940670
+        }
+      },
+      "ZST4cpWKQUTPnYiGRkzN8": {
+        "id": "ZST4cpWKQUTPnYiGRkzN8",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "**points_per_mil_bin",
+        "comment": "The percentile of points per value in season",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 121,
+          "widthComment": 248,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1752307978734,
+          "createAt": 1750269958223
+        }
+      },
+      "d4Wx-BO6MnVcIjTiJS7uR": {
+        "id": "d4Wx-BO6MnVcIjTiJS7uR",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "starts",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750269997925,
+          "createAt": 1750269990879
+        }
+      },
+      "4GhTS0jbUOlFNj7v9GhnL": {
+        "id": "4GhTS0jbUOlFNj7v9GhnL",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "avg_minutes",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 74,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1750270010851,
+          "createAt": 1750270002264
+        }
+      },
+      "bQkYfZSer59HJhSpoMqjr": {
+        "id": "bQkYfZSer59HJhSpoMqjr",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_strength_defence_api",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 186,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446723711,
+          "createAt": 1751442144087
+        }
+      },
+      "rHWrNTVo7xytB_si6ePUw": {
+        "id": "rHWrNTVo7xytB_si6ePUw",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "event_id",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751443069230,
+          "createAt": 1751443058603
+        }
+      },
+      "wlp7rCpPOIKEQgN5tFwsZ": {
+        "id": "wlp7rCpPOIKEQgN5tFwsZ",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "event_name",
+        "comment": "Gameweek 17",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 71,
+          "widthComment": 80,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751443139240,
+          "createAt": 1751443071938
+        }
+      },
+      "cedK682VIOS7FWOD7RSFg": {
+        "id": "cedK682VIOS7FWOD7RSFg",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "kickoff_time",
+        "comment": "",
+        "dataType": "TIMESTAMP",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 72,
+          "widthComment": 60,
+          "widthDataType": 71,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751443138029,
+          "createAt": 1751443099372
+        }
+      },
+      "I_nrHDX4EcFLCQH5j3mQM": {
+        "id": "I_nrHDX4EcFLCQH5j3mQM",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_strength_attack_api",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 176,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446743780,
+          "createAt": 1751446727105
+        }
+      },
+      "BurHvktPmZ_Dpx0VG8Ldj": {
+        "id": "BurHvktPmZ_Dpx0VG8Ldj",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "goals_per_game_season",
+        "comment": "",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 142,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446893018,
+          "createAt": 1751446803914
+        }
+      },
+      "05wgbnpDoAZk1Zt5x53Bf": {
+        "id": "05wgbnpDoAZk1Zt5x53Bf",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "opponent_goals_per_game_season",
+        "comment": "",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 203,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446938859,
+          "createAt": 1751446899312
+        }
+      },
+      "me784PNpLVlv6tsytfpiA": {
+        "id": "me784PNpLVlv6tsytfpiA",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "league_points",
+        "comment": "",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 81,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446957468,
+          "createAt": 1751446945554
+        }
+      },
+      "MwSlmCCq0rlRI3hCUAYPY": {
+        "id": "MwSlmCCq0rlRI3hCUAYPY",
+        "tableId": "7gvyffB9K0OuiC4DTZCI0",
+        "name": "league_position",
+        "comment": "**To be added",
+        "dataType": "",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthComment": 83,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751446986117,
+          "createAt": 1751446959498
+        }
+      },
+      "p_ecTy8_dQWk4rPw899Gw": {
+        "id": "p_ecTy8_dQWk4rPw899Gw",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "bonus_points",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 79,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895526781,
+          "createAt": 1751895470323
+        }
+      },
+      "yCIAk-kwIA8lU8oRdDhAS": {
+        "id": "yCIAk-kwIA8lU8oRdDhAS",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "start_cost",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895547684,
+          "createAt": 1751895529319
+        }
+      },
+      "ngwv8ZwQx9RHO7kpnSkue": {
+        "id": "ngwv8ZwQx9RHO7kpnSkue",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "end_cost",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895559407,
+          "createAt": 1751895552122
+        }
+      },
+      "3Pef_aKLbdLrrx2tpU4aR": {
+        "id": "3Pef_aKLbdLrrx2tpU4aR",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "cost_change",
+        "comment": "",
+        "dataType": "FLOAT",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895571669,
+          "createAt": 1751895562428
+        }
+      },
+      "7OtsZuy8KpCWPcfusu7Ai": {
+        "id": "7OtsZuy8KpCWPcfusu7Ai",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "goals_scored",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 78,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895594859,
+          "createAt": 1751895573898
+        }
+      },
+      "ld6l1rxm1aG6NQJJ4yJbf": {
+        "id": "ld6l1rxm1aG6NQJJ4yJbf",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "goals_conceded",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 95,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895608915,
+          "createAt": 1751895596885
+        }
+      },
+      "wdFQLjdtgG8qt_7PffqRI": {
+        "id": "wdFQLjdtgG8qt_7PffqRI",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "saves",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895628074,
+          "createAt": 1751895615596
+        }
+      },
+      "hgDm_eVt1uSKrkzN8zh49": {
+        "id": "hgDm_eVt1uSKrkzN8zh49",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "total_season_in_prem",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 127,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895744303,
+          "createAt": 1751895639912
+        }
+      },
+      "Zh93889H195BKW6pVrk7y": {
+        "id": "Zh93889H195BKW6pVrk7y",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "goals_scored_ever",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 109,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895747623,
+          "createAt": 1751895656932
+        }
+      },
+      "SMSWupNuMvCfXIPc_FDZd": {
+        "id": "SMSWupNuMvCfXIPc_FDZd",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "goals_scored_avg",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 105,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895751718,
+          "createAt": 1751895669635
+        }
+      },
+      "5jM3xFQFg1fXCxfauD8OO": {
+        "id": "5jM3xFQFg1fXCxfauD8OO",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "total_seasons",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 81,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895755021,
+          "createAt": 1751895695540
+        }
+      },
+      "JSg3uwzLcCh7116Kqpstm": {
+        "id": "JSg3uwzLcCh7116Kqpstm",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "assists_ever",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 72,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895806963,
+          "createAt": 1751895757015
+        }
+      },
+      "AZ6jkabKYwJtZEFVOssbc": {
+        "id": "AZ6jkabKYwJtZEFVOssbc",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "assists",
+        "comment": "",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751895908813,
+          "createAt": 1751895823893
+        }
+      },
+      "19QOvpvMTgcu1XMaelUuR": {
+        "id": "19QOvpvMTgcu1XMaelUuR",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "player_name",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 74,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751896166531,
+          "createAt": 1751896159123
+        }
+      },
+      "DF5kxms4x46IFblfhs7Rx": {
+        "id": "DF5kxms4x46IFblfhs7Rx",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "player_team_start",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 104,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751896178179,
+          "createAt": 1751896169037
+        }
+      },
+      "2DlE8PVh8jV3yfsVdyGQZ": {
+        "id": "2DlE8PVh8jV3yfsVdyGQZ",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "player_team_end",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 99,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751896189507,
+          "createAt": 1751896180632
+        }
+      },
+      "xvUHuiHdx32iAZISCZ28q": {
+        "id": "xvUHuiHdx32iAZISCZ28q",
+        "tableId": "EFl9TY-a62TEnK3FKxxYB",
+        "name": "**is_new_team",
+        "comment": "Yes, No, Insufficient Data",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 87,
+          "widthComment": 145,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1752307965175,
+          "createAt": 1751896208520
+        }
+      },
+      "Nxm7ec1-RvZM4WDjLGu4w": {
+        "id": "Nxm7ec1-RvZM4WDjLGu4w",
+        "tableId": "gxmDiGNlj777ngNqdRpZT",
+        "name": "name",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751897292119,
+          "createAt": 1751897284961
+        }
+      },
+      "b35-leImaSoQJjvwVs068": {
+        "id": "b35-leImaSoQJjvwVs068",
+        "tableId": "gxmDiGNlj777ngNqdRpZT",
+        "name": "from_date",
+        "comment": "",
+        "dataType": "DATE",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751897306739,
+          "createAt": 1751897293874
+        }
+      },
+      "XJgKy_eRbdfQSC9qvaUUA": {
+        "id": "XJgKy_eRbdfQSC9qvaUUA",
+        "tableId": "gxmDiGNlj777ngNqdRpZT",
+        "name": "to_date",
+        "comment": "",
+        "dataType": "DATE",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751897315307,
+          "createAt": 1751897308224
+        }
+      },
+      "KcNc2OFtrDU0JvcWHrQh6": {
+        "id": "KcNc2OFtrDU0JvcWHrQh6",
+        "tableId": "gxmDiGNlj777ngNqdRpZT",
+        "name": "team",
+        "comment": "",
+        "dataType": "STRING",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1751897328743,
+          "createAt": 1751897322438
+        }
+      },
+      "kK_qHDqS8pbSdtR5sHSL9": {
+        "id": "kK_qHDqS8pbSdtR5sHSL9",
+        "tableId": "50cjaisCUkaOTaXzqM0KD",
+        "name": "season_phase",
+        "comment": "Phase of season",
+        "dataType": "STRING",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 83,
+          "widthComment": 95,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1752308022957,
+          "createAt": 1752308005499
+        }
+      }
+    },
+    "relationshipEntities": {
+      "7MoZpeD6IuY0YR89YVUWn": {
+        "id": "7MoZpeD6IuY0YR89YVUWn",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "gxmDiGNlj777ngNqdRpZT",
+          "columnIds": [
+            "jcRbboqr4kAp9JBohNb8X"
+          ],
+          "x": 465,
+          "y": 150.3333,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "W4Sa79WIIBnW8y9yotWDk",
+          "columnIds": [
+            "qjJdGpHJpQabqRLEmTFIZ"
+          ],
+          "x": 578,
+          "y": 217,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1750075990245,
+          "createAt": 1750075990245
+        }
+      },
+      "yATMspiMBDyqniBgZcb0D": {
+        "id": "yATMspiMBDyqniBgZcb0D",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "7gvyffB9K0OuiC4DTZCI0",
+          "columnIds": [
+            "W70YpZ3ZUuPPyV2X1EgNW"
+          ],
+          "x": 1207.3336,
+          "y": 279.6668,
+          "direction": 1
+        },
+        "end": {
+          "tableId": "W4Sa79WIIBnW8y9yotWDk",
+          "columnIds": [
+            "946va9RGSjDmuYOMJd8xG"
+          ],
+          "x": 1108,
+          "y": 217,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1750076012751,
+          "createAt": 1750076012751
+        }
+      },
+      "3qT9-tPLo80ZRtjbY-6bl": {
+        "id": "3qT9-tPLo80ZRtjbY-6bl",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "50cjaisCUkaOTaXzqM0KD",
+          "columnIds": [
+            "WOLpkDSgMLXAsr_VbC0Jt"
+          ],
+          "x": 522.6667,
+          "y": 459.9999,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "W4Sa79WIIBnW8y9yotWDk",
+          "columnIds": [
+            "r6og1_zq9VRrV_K8oW3Dh"
+          ],
+          "x": 578,
+          "y": 485,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1750231295099,
+          "createAt": 1750231295099
+        }
+      },
+      "jnrdYVlOi11K4nlqQvoQN": {
+        "id": "jnrdYVlOi11K4nlqQvoQN",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "EFl9TY-a62TEnK3FKxxYB",
+          "columnIds": [
+            "d5SKk-0iHgOs7jkFy76VL"
+          ],
+          "x": 1556.4757,
+          "y": 583.1895,
+          "direction": 4
+        },
+        "end": {
+          "tableId": "W4Sa79WIIBnW8y9yotWDk",
+          "columnIds": [
+            "5DASy-Cm9CdeBd9StiULU"
+          ],
+          "x": 1108,
+          "y": 485,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1750269841178,
+          "createAt": 1750269841178
+        }
+      }
+    },
+    "indexEntities": {},
+    "indexColumnEntities": {},
+    "memoEntities": {}
+  }
+}

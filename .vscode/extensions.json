@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "googlecloudtools.cloudcode",
+        "rangav.vscode-thunder-client",
+        "charliermarsh.ruff",
+        "innoverio.vscode-dbt-power-user",
+        "dorzey.vscode-sqlfluff"
+    ] 
+}

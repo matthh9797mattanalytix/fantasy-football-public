@@ -1,0 +1,719 @@
+version: 2
+
+models:
+  - name: fct_player_performance
+    description: "(grain: element x fixture x season) This fact table contains key predictors and target variables for predicting the number of points a player will score in the next game or next x number of games."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        data_type: string
+        description: "Surrogate key (element x fixture x season)"
+        constraints:
+          - type: not_null
+          - type: primary_key
+            warn_unenforced: false
+        tests:
+          - unique
+
+      - name: season
+        data_type: string
+        description: "The season the game was played in (e.g. 2024/25)"
+        tests:
+          - not_null
+
+      - name: event
+        data_type: int64
+        description: "Name of the gameweek (i.e. Gameweek 17)"
+        tests:
+          - not_null
+
+      - name: team_fixture_number
+        data_type: int64
+        description: "The number of the fixture for the team, specifically between 1-38"
+        tests:
+          - not_null
+
+      - name: element
+        data_type: int64
+        description: "The natural key for the player from the API"
+        tests:
+          - not_null
+
+      - name: element_code
+        data_type: int64
+        description: "The unique code for the player from the API across seasons"
+        tests:
+          - not_null
+
+      - name: kickoff_time
+        data_type: timestamp
+        description: "Timestamp indicating when the game was scheduled to kick off"
+
+      - name: player_name
+        data_type: string
+        description: "The full name of the player"
+
+      - name: player_position
+        data_type: string
+        description: "The position of the player (e.g. Goalkeeper, Defender, Midfielder, Forward)"
+        tests:
+          - not_null
+
+      - name: squad_role
+        data_type: string
+        description: "The role of the player in the squad based on their starts in the season and last 4 games. Possible values are 'Stick-On', 'Core XI', 'Breakthrough', 'Rotator', 'Benchwarmer', 'Reserve'."
+        tests:
+          - not_null
+
+      - name: team_name
+        data_type: string
+        description: "The name of the team that the player is playing for"
+        tests:
+          - not_null
+
+      - name: opponent_team_name
+        data_type: string
+        description: "The name of the opponents team"
+        tests:
+          - not_null
+
+      - name: team_goals
+        data_type: int64
+        description: "The number of goals the team that the player is playing for in the game"
+
+      - name: opponent_team_goals
+        data_type: int64
+        description: "The number of goals the opponents team in the game"
+
+      - name: was_home
+        data_type: boolean
+        description: "Whether the team the player was playing for was at home"
+
+      - name: points
+        data_type: int64
+        description: "The total number of points the player scored in the game"
+
+      - name: value_in_millions
+        data_type: float64
+        description: "Total value of the player in fantasy football"
+
+      - name: goals_scored
+        data_type: int64
+        description: "The total number of goals scored by the player in the game"
+
+      - name: assists
+        data_type: int64
+        description: "The total number of assists scored by the player in the game"
+
+      - name: expected_goals
+        data_type: float64
+        description: "The total number of goals that the player was expected to score in the game based on the chances that they had"
+
+      - name: expected_assists
+        data_type: float64
+        description: "The total number of assists that the player was expected to make in the game based on the chances that they had"
+
+      - name: has_started
+        data_type: boolean
+        description: "Indicates whether the player started the match"
+
+      - name: bonus
+        data_type: int64
+        description: "The number of bonus points awared to the player in the game from Fantasy Football"
+
+      - name: saves
+        data_type: int64
+        description: "The number of saves the player made in the game. Only relevant for goalkeepers"
+
+      - name: influence
+        data_type: float64
+        description: "The influence that the player had on the game. This metric is calculated by fantasy football."
+
+      - name: minutes
+        data_type: int64
+        description: "The number of minutes the player played in the game."
+
+      - name: clean_sheets
+        data_type: int64
+        description: "The number of clean sheets the player had in the game. Only 0 or 1."
+
+      - name: disciplinary_points
+        data_type: int64
+        description: "The number of points lost from yellow (-1) or red (-3) cards by the player in the game"
+
+      - name: starts_last_4
+        data_type: int64
+        description: "The number of starts the player has had in the last 4 games"
+
+      - name: starts_season
+        data_type: int64
+        description: "The number of starts the player has had in the season"
+
+      - name: starts_ever
+        data_type: int64
+        description: "The number of starts the player has ever had since the fpl data started being ingested at the start of the 2024/25 season"
+
+      - name: points_per_game_last_4
+        data_type: float64
+        description: "The average number of points the player has scored in the last 4 games"
+
+      - name: points_per_game_last_6
+        data_type: float64
+        description: "The average number of points the player has scored in the last 6 games"
+
+      - name: points_per_game_last_8
+        data_type: float64
+        description: "The average number of points the player has scored in the last 8 games"
+
+      - name: points_per_game_season
+        data_type: float64
+        description: "The average number of points the player has scored in the season so far excluding the current row"
+
+      - name: points_per_game_next_3
+        data_type: float64
+        description: "The average number of points the player goes onto score in the next 3 games inclusive of the current row"
+
+      - name: points_per_game_next_4
+        data_type: float64
+        description: "The average number of points the player goes onto score in the next 4 games inclusive of the current row"
+
+      - name: points_per_game_next_6
+        data_type: float64
+        description: "The average number of points the player goes onto score in the next 6 games inclusive of the current row"
+
+      - name: points_per_game_next_8
+        data_type: float64
+        description: "The average number of points the player goes onto score in the next 8 games inclusive of the current row"
+
+      - name: avg_goals_scored_season
+        data_type: float64
+        description: "The average number of goals the player has scored in the season so far excluding the current row"
+
+      - name: avg_assists_season
+        data_type: float64
+        description: "The average number of assists the player has made in the season so far excluding the current row"
+
+      - name: avg_expected_goals_season
+        data_type: float64
+        description: "The average expected goals for the player in the season so far excluding the current row"
+
+      - name: avg_expected_assists_season
+        data_type: float64
+        description: "The average expected assists for the player in the season so far excluding the current row"
+
+      - name: avg_bonus_season
+        data_type: float64
+        description: "The average bonus points the player has received in the season so far excluding the current row"
+
+      - name: avg_saves_season
+        data_type: float64
+        description: "The average number of saves the player has made in the season so far excluding the current row"
+
+      - name: avg_influence_season
+        data_type: float64
+        description: "The average influence score for the player in the season so far excluding the current row"
+
+      - name: avg_minutes_season
+        data_type: float64
+        description: "The average number of minutes the player has played in the season so far excluding the current row"
+
+      - name: avg_clean_sheets_season
+        data_type: float64
+        description: "The average number of clean sheets the player has kept in the season so far excluding the current row"
+
+      - name: avg_disciplinary_points_season
+        data_type: float64
+        description: "The average number of disciplinary points the player has received in the season so far excluding the current row"
+
+      - name: season_year_start_date
+        data_type: date
+        quote: true
+        description: "The start date of the season in the format YYYY-MM-DD (e.g. 2024-08-01). Used for partitioning the table in the warehouse."
+
+      - name: fixture_id
+        data_type: string
+        description: "Foreign key for dim_fixtures"
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            field: id
+            to: ref('dim_fixtures')
+            warn_unenforced: false
+
+      - name: team_performance_id
+        data_type: string
+        description: "The ID of the team performance record for the fixture"
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            field: id
+            to: ref('fct_team_performance')
+            warn_unenforced: false
+
+      - name: current_player_season_rollup_id
+        data_type: string
+        description: "The ID of the current season rollup for the player, used to get season level statistics"
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            field: id
+            to: ref('fct_player_season_rollup')
+            warn_unenforced: false
+
+      - name: previous_player_season_rollup_id
+        data_type: string
+        description: "The ID of the previous season rollup for the player, used to get previous season level statistics"
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            field: id
+            to: ref('fct_player_season_rollup')
+            warn_unenforced: false
+
+  - name: fct_team_performance
+    description: "(grain: team x fixture x season) This fact table contains key team level metrics about a teams performance in a given fixture and predictors"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        data_type: string
+        description: A unique identifier for each record, generated using a hash of the season, fixture ID, and whether the team was playing at home.
+        constraints:
+          - type: not_null
+          - type: primary_key
+            warn_unenforced: false
+        tests:
+          - unique
+      - name: season
+        description: The season the game was played in (e.g. 2024/25)
+        data_type: string
+        quote: true
+      - name: event
+        description: Name of the gameweek (i.e. Gameweek 17)
+        data_type: string
+        quote: true
+      - name: kickoff_time
+        description: Timestamp indicating when the game was scheduled to kick off
+        data_type: timestamp
+        quote: true
+      - name: team
+        description: The name of the team
+        data_type: string
+        quote: true
+      - name: opponent
+        description: The name of the opponent team
+        data_type: string
+        quote: true
+      - name: was_home
+        description: Whether the team was at home
+        data_type: boolean
+        quote: true
+      - name: goals
+        description: The number of goals scored by the team in the fixture
+        data_type: int64
+        quote: true
+      - name: opponent_goals
+        description: The number of goals scored by the opponents team in the fixture
+        data_type: int64
+        quote: true
+      - name: team_points
+        description: The number points gained by the team from the fixture in the league
+        data_type: int64
+        quote: true
+      - name: strength_defence_api
+        description: Static defensive strength for the team taken from the fantasy premier league api (note this statistic is static within the season and does not change)
+        data_type: int64
+        quote: true
+      - name: strength_attack_api
+        description: Static attacking strength for the team taken from the fantasy premier league api (note this statistic is static within the season and does not change)
+        data_type: int64
+        quote: true
+      - name: opponent_strength_defence_api
+        description: Static defensive strength for the opponents team taken from the fantasy premier league api (note this statistic is static within the season and does not change)
+        data_type: int64
+        quote: true
+      - name: opponent_strength_attack_api
+        description: Static attacking strength for the opponents team taken from the fantasy premier league api (note this statistic is static within the season and does not change)
+        data_type: int64
+        quote: true
+      - name: fixture_number
+        description: The fixture number for the team in order of kickofftimes (1-38)
+        data_type: int64
+        quote: true
+      - name: opponent_strength_attack_api_last_4
+        data_type: float64
+        description: "The average attacking strength of the opponents team in the last 4 games"
+      - name: opponent_strength_attack_api_last_8
+        data_type: float64
+        quote: true
+        description: "The average attacking strength of the opponents team in the last 8 games"
+      - name: opponent_strength_attack_api_next_4
+        data_type: float64
+        description: "The average attacking strength of the opponents team in the next 4 games"
+      - name: opponent_strength_attack_api_next_8
+        data_type: float64
+        quote: true
+        description: "The average attacking strength of the opponents team in the next 8 games"
+      - name: opponent_strength_attack_api_season
+        data_type: float64
+        quote: true
+        description: "The average attacking strength of the opponents team in the season so far excluding the current row"
+      - name: opponent_strength_defence_api_last_4
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the last 4 games"
+      - name: opponent_strength_defence_api_last_8
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the last 8 games"
+      - name: opponent_strength_defence_api_next_4
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the next 4 games inclusive of the current row"
+      - name: opponent_strength_defence_api_next_8
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the next 8 games inclusive of the current row"
+      - name: opponent_strength_defence_api_next_4
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the next 4 games inclusive of the current row"
+      - name: opponent_strength_defence_api_next_8
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the next 8 games inclusive of the current row"
+      - name: opponent_strength_defence_api_season
+        data_type: float64
+        quote: true
+        description: "The average defensive strength of the opponents team in the season so far excluding the current row"
+      - name: goals_per_game_season
+        data_type: float64
+        quote: true
+        description: "The average number of goals scored by the team per game in the season so far"
+      - name: opponent_goals_per_game_season
+        data_type: float64
+        quote: true
+        description: "The average number of goals conceded per game in the season so far"
+      - name: points_season
+        data_type: int64
+        quote: true
+        description: "The total number of points the team has in the league going into the fixture"
+      - name: season_year_start_date
+        data_type: date
+        quote: true
+        description: "The start date of the season in the format YYYY-MM-DD (e.g. 2024-08-01). Used for partitioning the table in the warehouse."
+      - name: event_id
+        description: Natural key for the event in the season from the API
+        data_type: int64
+        quote: true
+      - name: fixture_id
+        data_type: string
+        description: "Foreign key for dim_fixtures"
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            field: id
+            to: ref('dim_fixtures')
+            warn_unenforced: false
+
+  - name: fct_player_season_rollup
+    description: "(grain: season x player) This table contains a summary of the players statistics per season"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        data_type: string
+        description: "Surrogate key (element x season)"
+        constraints:
+          - type: not_null
+          - type: primary_key
+            warn_unenforced: false
+        tests:
+          - unique
+      - name: element_code
+        description: Natural code from the fantasy premier league api that uniquely idenitfies a player across seasons
+        data_type: int64
+        quote: true
+        tests:
+          - not_null
+      - name: season_name
+        data_type: string
+        quote: true
+        tests:
+          - not_null
+      - name: player_name
+        data_type: string
+        quote: true
+        description: "The full name of the player"
+      - name: player_position
+        data_type: string
+        quote: true
+        description: "The position of the player (e.g. Goalkeeper, Defender, Midfielder, Forward). Default is 'Insufficient Data' where there is not player level api data."
+      - name: squad_role
+        data_type: string
+        description: "The role of the player in the squad based on their starts in the season. The defintions are slightly adapted from the in season definitions to reflect the full season having been complete and the possible values are 'Stick-On', 'Core XI', 'Rotator', 'Benchwarmer', 'Reserve'."
+        tests:
+          - not_null
+      - name: team_start
+        data_type: string
+        quote: true
+        description: "The team that the player started the season with. This is not necessarily the team they finished the season with."
+      - name: team_end
+        data_type: string
+        quote: true
+        description: "The team that the player finished the season with."
+      - name: start_cost
+        data_type: float64
+        quote: true
+        description: "The cost of the player at the start of the season in millions"
+      - name: end_cost
+        data_type: float64
+        quote: true
+        description: "The cost of the player at the end of the season in millions"
+      - name: cost_change
+        data_type: float64
+        quote: true
+        description: "The change in cost of the player from the start to the end of the season in millions"
+      - name: start_percentage
+        data_type: float64
+        quote: true
+        description: "The percentage of starts the player has had in the season. This is calculated as the number of starts divided by the total number of games played in the season (i.e. 38)."
+      - name: total_points
+        data_type: int64
+        quote: true
+        description: "The total number of points the player has scored in the seasonin fantasy football"
+      - name: points_per_million
+        data_type: float64
+        quote: true
+        description: "The number of points the player has scored per million in cost in the season. This is calculated as total_points / (start_cost + end_cost) / 2."
+      - name: points_per_minute
+        data_type: float64
+        quote: true
+        description: "The number of points the player has scored per minute played in the season. This is calculated as total_points / minutes."
+      - name: total_goals
+        data_type: int64
+        quote: true
+        description: "The total number of goals the player has scored in the season"
+      - name: minutes_per_goal
+        data_type: float64
+        quote: true
+        description: "The average number of minutes the player has played per goal scored in the season. This is calculated as minutes / total_goals."
+      - name: total_assists
+        data_type: int64
+        quote: true
+        description: "The total number of assists the player has made in the season"
+      - name: minutes_per_assist
+        data_type: float64
+        quote: true
+        description: "The average number of minutes the player has played per assist made in the season. This is calculated as minutes / total_assists."
+      - name: creativity
+        data_type: float64
+        quote: true
+        description: "The creativity score for the player in the season. This is a metric calculated by fantasy football that indicates how creative the player has been in terms of creating chances for their teammates."
+      - name: influence
+        data_type: float64
+        quote: true
+        description: "The influence score for the player in the season. This is a metric calculated by fantasy football that indicates how influential the player has been in terms of their overall contributions to the team."
+      - name: bps
+        data_type: int64
+        quote: true
+        description: "The bonus points scored by the player in the season"
+      - name: bonus
+        data_type: int64
+        quote: true
+        description: "The total bonus points awarded to the player in the season"
+      - name: saves
+        data_type: int64
+        quote: true
+        description: "The total number of saves made by the player in the season. Only relevant for goalkeepers."
+      - name: yellow_cards
+        data_type: int64
+        quote: true
+        description: "The total number of yellow cards received by the player in the season"
+      - name: penalties_saved
+        data_type: int64
+        quote: true
+        description: "The total number of penalties saved by the player in the season. Only relevant for goalkeepers."
+      - name: own_goals
+        data_type: int64
+        quote: true
+        description: "The total number of own goals scored by the player in the season"
+      - name: red_cards
+        data_type: int64
+        quote: true
+        description: "The total number of red cards received by the player in the season"
+      - name: goals_conceded
+        data_type: int64
+        quote: true
+        description: "The total number of goals conceded by the players team in the season."
+      - name: minutes
+        data_type: int64
+        quote: true
+        description: "The total number of minutes the player has played in the season"
+      - name: penalties_missed
+        data_type: int64
+        quote: true
+        description: "The total number of penalties missed by the player in the season"
+      - name: clean_sheets
+        data_type: int64
+        quote: true
+        description: "The total number of clean sheets kept by the player in the season"
+      - name: threat
+        data_type: float64
+        quote: true
+        description: "The threat score for the player in the season. This is a metric calculated by fantasy football that indicates how threatening the player has been in terms of scoring goals."
+      - name: total_points_ever
+        data_type: int64
+        quote: true
+        description: "The total number of points the player has scored in fantasy football"
+      - name: total_points_avg
+        data_type: float64
+        quote: true
+        description: "The average number of points the player has scored in fantasy football per season. This is calculated as total_points_ever / total_seasons."
+      - name: goals_scored_ever
+        data_type: int64
+        quote: true
+        description: "The total number of goals the player has scored in the premier league"
+      - name: goals_scored_avg
+        data_type: float64
+        quote: true
+        description: "The average number of goals the player has scored in the premier league per season. This is calculated as goals_scored_ever / total_seasons."
+      - name: assists_ever
+        data_type: int64
+        quote: true
+        description: "The total number of assists the player has provided in the premier league"
+      - name: total_seasons
+        data_type: int64
+        quote: true
+        description: "The total number of seasons the player has played in the premier league"
+      - name: season_year_start_date
+        data_type: date
+        quote: true
+        description: "The start date of the season in the format YYYY-MM-DD (e.g. 2024-08-01). Used for partitioning the table in the warehouse."
+        tests:
+          - not_null
+  - name: dim_players
+    description: "(grain: player x season) A table containing player information in the season"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        data_type: string
+        description: A unique identifier for each record, generated using a hash of the season, element ID.
+        constraints:
+          - type: not_null
+          - type: primary_key
+            warn_unenforced: false
+        tests:
+          - unique
+      - name: season
+        data_type: string
+        quote: true
+      - name: season_start_year
+        data_type: int64
+        quote: true
+      - name: element_id
+        data_type: int64
+        quote: true
+      - name: element_name
+        data_type: string
+        quote: true
+      - name: element_code
+        data_type: int64
+        quote: true
+      - name: position
+        data_type: string
+        quote: true
+  - name: dim_fixtures
+    description: "(grain: fixture)"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: id
+        data_type: string
+        description: "A unique identifier for each record, generated using a hash of the season, fixture ID."
+        constraints:
+          - type: not_null
+          - type: primary_key
+            warn_unenforced: false
+        tests:
+          - unique
+      - name: season
+        data_type: string
+        quote: true
+      - name: match_number
+        data_type: int64
+        quote: true
+        description: "The natural key for the fixtures from the API ordered by match"
+      - name: event
+        data_type: string
+        quote: true
+      - name: kickoff_time
+        data_type: timestamp
+        description: "The date and time when the fixture is scheduled to start"
+      - name: season_phase
+        data_type: string
+        description: "{{ doc('season_phase') }}"
+      - name: team_h_name
+        data_type: string
+        description: "The home team ID, corresponding to the team's ID in from the fantasy.premierleague api"
+        quote: true
+      - name: team_a_name
+        data_type: string
+        description: "The away team ID, corresponding to the team's ID in from the fantasy.premierleague api"
+        quote: true
+      - name: team_h_score
+        data_type: int64
+        description: "The number of goals scored by the home team"
+        quote: true
+      - name: team_a_score
+        data_type: int64
+        description: "The number of goals scored by the away team"
+        quote: true
+      - name: team_h_points
+        description: "The number of points gained from the home team"
+        data_type: int64
+        quote: true
+      - name: team_a_points
+        description: "The number of points gained from the away team"
+        data_type: int64
+        quote: true
+      - name: team_h_difficulty
+        data_type: int64
+        quote: true
+      - name: team_a_difficulty
+        data_type: int64
+        quote: true
+      - name: team_h_strength_defence_home_api
+        data_type: int64
+        quote: true
+      - name: team_h_strength_defence_away_api
+        data_type: int64
+        quote: true
+      - name: team_h_strength_attack_home_api
+        data_type: int64
+        quote: true
+      - name: team_h_strength_attack_away_api
+        data_type: int64
+        quote: true
+      - name: team_a_strength_defence_home_api
+        data_type: int64
+        quote: true
+      - name: team_a_strength_defence_away_api
+        data_type: int64
+        quote: true
+      - name: team_a_strength_attack_home_api
+        data_type: int64
+        quote: true
+      - name: team_a_strength_attack_away_api
+        data_type: int64
+        quote: true
+      - name: event_id
+        data_type: int64
+        quote: true

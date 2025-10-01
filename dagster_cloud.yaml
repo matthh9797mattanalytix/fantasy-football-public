@@ -1,0 +1,9 @@
+locations:
+- location_name: fantasy_football
+  code_source:
+    package_name: fantasy_football.definitions
+  working_directory: ./src/
+  build:
+    directory: .
+    python_version: "3.12"
+    dependencies_command: "uv sync"
